@@ -21,8 +21,15 @@ class RippleSensor(RippleEntity, SensorEntity):
 
     @property
     def device_class(self):
-        return sensor_hint(self._eid)[0]
+        return sensor_hint(self._eid, self._entity.get("attributes"))[0]
 
     @property
     def native_unit_of_measurement(self):
-        return sensor_hint(self._eid)[1]
+        return sensor_hint(self._eid, self._entity.get("attributes"))[1]
+
+    @property
+    def extra_state_attributes(self):
+        """What the server sends beside the value (a valve's usual current, a rain reading's source, ...)."""
+        attrs = self._entity.get("attributes") or {}
+        return {k: v for k, v in attrs.items()
+                if k not in ("friendly_name", "unit_of_measurement", "device_class") and v is not None}

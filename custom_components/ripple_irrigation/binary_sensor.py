@@ -17,3 +17,8 @@ class RippleBinarySensor(RippleEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         return str(self._entity.get("state", "")).lower() in ("on", "true", "1", "open")
+
+    @property
+    def device_class(self):
+        """From the server when it sends one (rain = moisture, a Gophr charging = battery_charging)."""
+        return (self._entity.get("attributes") or {}).get("device_class")
