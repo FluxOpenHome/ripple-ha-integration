@@ -3,11 +3,38 @@
     "step": {
       "user": {
         "title": "Ripple",
-        "description": "Log in with your Ripple account to bring all your devices and entities into Home Assistant.",
+        "description": "Connect your Ripple account to bring all your devices and entities into Home Assistant. A link code works for every account, including one made with Sign in with Apple or Google.",
+        "menu_options": {
+          "link_code": "Link code (recommended)",
+          "password": "Email and password"
+        }
+      },
+      "link_code": {
+        "title": "Link code",
+        "description": "Get a code in the Ripple app (Settings, then Home Assistant) or in the Ripple portal (Profile, then Home Assistant) and type it here. A code lasts 10 minutes and works once.",
+        "data": { "code": "Link code", "server_url": "Server URL" }
+      },
+      "password": {
+        "title": "Email and password",
+        "description": "Log in with the email and password of your Ripple account.",
         "data": { "email": "Email", "password": "Password", "server_url": "Server URL" }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect Ripple",
+        "description": "Home Assistant is no longer connected to your Ripple account. Get a new link code in the Ripple app (Settings, then Home Assistant) or in the Ripple portal (Profile, then Home Assistant) and type it here.",
+        "data": { "code": "Link code" }
       }
     },
-    "error": { "invalid_auth": "Invalid email or password", "cannot_connect": "Could not reach the Ripple server" },
-    "abort": { "already_configured": "This account is already set up" }
+    "error": {
+      "invalid_auth": "Invalid email or password",
+      "invalid_code": "That code is not valid. Codes last 10 minutes and work once: get a new one.",
+      "too_many_codes": "Too many wrong codes. Wait 10 minutes, then get a new code.",
+      "wrong_account": "That code belongs to a different Ripple account.",
+      "cannot_connect": "Could not reach the Ripple server"
+    },
+    "abort": {
+      "already_configured": "This account is already set up",
+      "reauth_successful": "Ripple is connected again"
+    }
   }
 }

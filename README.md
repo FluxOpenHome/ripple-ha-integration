@@ -2,13 +2,21 @@
 
 # Ripple — Home Assistant Integration
 
-Log in with your **Ripple** account and get **native, controllable Home Assistant entities** for all your devices — zones, schedules, weather, moisture, and the LoRa network (magpi gateways, pidgn extenders, gophr probes). No add-on or MQTT broker required.
+Connect your **Ripple** account and get **native, controllable Home Assistant entities** for all your devices — zones, schedules, weather, moisture, and the LoRa network (magpi gateways, pidgn extenders, gophr probes). No add-on or MQTT broker required.
 
 ## Install (HACS)
 
 1. HACS → Integrations → ⋮ → Custom repositories → add `https://github.com/FluxOpenHome/ripple-ha-integration` (type: Integration).
 2. Install **Ripple**, restart HA.
-3. Settings → Devices & Services → **Add Integration** → **Ripple** → log in with your Ripple account.
+3. Settings → Devices & Services → **Add Integration** → **Ripple** → choose **Link code**.
+4. Get a code in the Ripple app (Settings → Home Assistant) or in the Ripple portal (Profile → Home Assistant) and type it into Home Assistant. A code lasts 10 minutes and works once.
+
+### Link code or password
+
+- **Link code (recommended, since 0.5.0)** works for every account, including one made with Sign in with Apple or Google, which has no password to type. Home Assistant stores a connection token, never your password.
+- **Email and password** still works for an account that has a password.
+- To sign Home Assistant out, press **Disconnect** on the same Home Assistant screen in the Ripple app or portal. Home Assistant then asks for a new code.
+- Entries made with an earlier version keep working; nothing has to be set up again.
 
 ## What you get
 
