@@ -49,7 +49,34 @@ class RippleCoordinator(DataUpdateCoordinator):
         # Remove devices/entities that no longer exist on the server (e.g. the
         # user deleted them in the portal) so they don't linger in HA forever.
         self._prune(data["devices"].keys(), data["entities"].keys())
+        self._follow_names(data["devices"], data["entities"])
         return data
+
+    def _follow_names(self, devices: dict, entities: dict) -> None:
+        """A name changed in Ripple (a zone, a keepr, a probe) becomes the name in Home Assistant.
+
+        Home Assistant keeps the name an entity or device was first registered with, so a zone renamed in the
+        Ripple app kept its old name in lists and pickers until the integration was reloaded. A name the user
+        typed in Home Assistant itself is kept: only the name that came from Ripple is replaced."""
+        ent_reg = er.async_get(self.hass)
+        for entry in er.async_entries_for_config_entry(ent_reg, self.entry.entry_id):
+            src = entry.unique_id[len("ripple_"):] if entry.unique_id.startswith("ripple_") else None
+            ent = entities.get(src) if src else None
+            if not ent:
+                continue
+            name = ent.get("friendly_name") or (ent.get("attributes") or {}).get("friendly_name")
+            if name and entry.original_name != name:
+                ent_reg.async_update_entity(entry.entity_id, original_name=name)
+
+        dev_reg = dr.async_get(self.hass)
+        for device in dr.async_entries_for_config_entry(dev_reg, self.entry.entry_id):
+            ids = [ident[1] for ident in device.identifiers if ident[0] == DOMAIN]
+            src_dev = devices.get(ids[0]) if ids else None
+            if not src_dev:
+                continue
+            name = src_dev.get("display_name") or src_dev.get("mac_address")
+            if name and device.name != name:
+                dev_reg.async_update_device(device.id, name=name)
 
     def _prune(self, current_device_ids, current_entity_ids) -> None:
         dev_ids = set(current_device_ids)

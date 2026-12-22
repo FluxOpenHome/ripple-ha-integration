@@ -33,6 +33,7 @@ Then get a code in the Ripple app (Settings → Home Assistant) or in the Ripple
   - **magpi / pidgn**: battery; a solar magpi also reports panel power and energy today.
   - **gophr**: charging and charging time today.
   - **frogg**: temperature and humidity include the offsets you set in Ripple, so they match the portal and the app.
+- Since 0.5.2, a zone, keepr or probe renamed in Ripple is renamed in Home Assistant within a minute (entity ids, and any name you typed in Home Assistant yourself, stay as they are).
 - Since 0.5.1, everything needed to run a keepr day to day (the entities come from Ripple, so most appear without updating; 0.5.1 adds the number ranges, long-term statistics and Ripple's own words when a command is refused):
   - **Run a zone**: one switch per watering zone, named as you named it. On starts it, off stops it. The switch turns on when the keepr itself reports the zone running, so allow a few seconds.
   - **Manual Run Minutes**: how long a zone runs when you turn its switch on (1 to 240). 0 means the zone's own schedule run time.
