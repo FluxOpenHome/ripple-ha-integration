@@ -20,5 +20,4 @@ class RippleText(RippleEntity, TextEntity):
         return str(state) if state is not None else None
 
     async def async_set_value(self, value: str) -> None:
-        await self.coordinator.client.set_entity(self._eid, value)
-        await self.coordinator.async_request_refresh()
+        await self._ripple_send(value)

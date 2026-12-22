@@ -25,5 +25,4 @@ class RippleSelect(RippleEntity, SelectEntity):
         return str(state) if state is not None else None
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.client.set_entity(self._eid, option)
-        await self.coordinator.async_request_refresh()
+        await self._ripple_send(option)

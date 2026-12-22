@@ -15,5 +15,4 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
 
 class RippleButton(RippleEntity, ButtonEntity):
     async def async_press(self) -> None:
-        await self.coordinator.client.set_entity(self._eid, "press")
-        await self.coordinator.async_request_refresh()
+        await self._ripple_send("press")

@@ -14,6 +14,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     async_setup_ripple_entities(hass, entry, async_add_entities, "sensor", RippleSensor)
 
 
+# device classes whose value is a reading at a moment (not a running total)
+_MEASURED = {"moisture", "temperature", "humidity", "battery", "signal_strength", "pressure", "atmospheric_pressure",
+             "carbon_dioxide", "illuminance", "power", "current", "voltage"}
+
+
 class RippleSensor(RippleEntity, SensorEntity):
     @property
     def native_value(self):
@@ -28,8 +33,12 @@ class RippleSensor(RippleEntity, SensorEntity):
         return sensor_hint(self._eid, self._entity.get("attributes"))[1]
 
     @property
+    def state_class(self):
+        """Measured readings keep long-term statistics. The server may name the class itself."""
+        if self._srv_attrs.get("state_class"):
+            return self._srv_attrs["state_class"]
+        return "measurement" if self.device_class in _MEASURED else None
+
+    @property
     def extra_state_attributes(self):
-        """What the server sends beside the value (a valve's usual current, a rain reading's source, ...)."""
-        attrs = self._entity.get("attributes") or {}
-        return {k: v for k, v in attrs.items()
-                if k not in ("friendly_name", "unit_of_measurement", "device_class") and v is not None}
+        return self._srv_extra

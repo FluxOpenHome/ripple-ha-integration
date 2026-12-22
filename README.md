@@ -33,6 +33,15 @@ Then get a code in the Ripple app (Settings → Home Assistant) or in the Ripple
   - **magpi / pidgn**: battery; a solar magpi also reports panel power and energy today.
   - **gophr**: charging and charging time today.
   - **frogg**: temperature and humidity include the offsets you set in Ripple, so they match the portal and the app.
+- Since 0.5.1, everything needed to run a keepr day to day (the entities come from Ripple, so most appear without updating; 0.5.1 adds the number ranges, long-term statistics and Ripple's own words when a command is refused):
+  - **Run a zone**: one switch per watering zone, named as you named it. On starts it, off stops it. The switch turns on when the keepr itself reports the zone running, so allow a few seconds.
+  - **Manual Run Minutes**: how long a zone runs when you turn its switch on (1 to 240). 0 means the zone's own schedule run time.
+  - **Stop All**, **System Off** (everything stops and nothing automatic starts until you turn it back on), **Pause** (holds the running zone for an hour, off resumes it), **Clear Rain Hold**.
+  - **Running Zone** and **Time Remaining** sensors, and **Online**.
+  - **Automatic Watering** per zone that has a probe mapped to it.
+  - Schedule: on/off, days, four start times, each zone's schedule run time (0 to 120 min) and whether the zone is in the schedule.
+  - A pump start relay, a master valve and an output set to Not used get no run switch and no run time.
+  - Setup stays in the Ripple app and portal: adding devices, naming zones, mapping probes, calibration, alert settings, crops, transformer size.
 - New devices and entities appear automatically between polls; removed ones are pruned — no HA restart needed.
 - Control flows back through the Ripple cloud to the device. Manual zone starts always fire.
 

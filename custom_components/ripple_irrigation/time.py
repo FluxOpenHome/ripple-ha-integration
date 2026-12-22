@@ -26,5 +26,4 @@ class RippleTime(RippleEntity, TimeEntity):
             return None
 
     async def async_set_value(self, value: dt_time) -> None:
-        await self.coordinator.client.set_entity(self._eid, value.strftime("%H:%M"))
-        await self.coordinator.async_request_refresh()
+        await self._ripple_send(value.strftime("%H:%M"))

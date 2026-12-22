@@ -20,10 +20,12 @@ class RippleSwitch(RippleEntity, SwitchEntity):
     def is_on(self) -> bool:
         return str(self._entity.get("state", "")).lower() == "on"
 
+    @property
+    def extra_state_attributes(self):
+        return self._srv_extra
+
     async def async_turn_on(self, **kwargs: Any) -> None:
-        await self.coordinator.client.set_entity(self._eid, "on")
-        await self.coordinator.async_request_refresh()
+        await self._ripple_send("on")
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        await self.coordinator.client.set_entity(self._eid, "off")
-        await self.coordinator.async_request_refresh()
+        await self._ripple_send("off")

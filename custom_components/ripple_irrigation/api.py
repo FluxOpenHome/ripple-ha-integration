@@ -182,7 +182,14 @@ class RippleApiClient:
                 f"{self._base}/user/api/entities/{entity_id}/set",
                 json={"value": value},
             ) as resp:
-                resp.raise_for_status()
+                if resp.status >= 400:
+                    # The server says why in "detail" ("Map a probe to this zone first.", ...): pass that on.
+                    detail = None
+                    try:
+                        detail = (await resp.json()).get("detail")
+                    except (aiohttp.ClientError, ValueError, AttributeError):
+                        pass
+                    raise RippleApiError(str(detail) if detail else f"Ripple refused this ({resp.status})")
                 return True
         except aiohttp.ClientError as err:
             raise RippleApiError(str(err)) from err
