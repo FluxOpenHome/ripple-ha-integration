@@ -4,12 +4,19 @@
 
 Connect your **Ripple** account and get **native, controllable Home Assistant entities** for all your devices — zones, schedules, weather, moisture, and the LoRa network (magpi gateways, pidgn extenders, gophr probes). No add-on or MQTT broker required.
 
-## Install (HACS)
+## Install
 
-1. HACS → Integrations → ⋮ → Custom repositories → add `https://github.com/FluxOpenHome/ripple-ha-integration` (type: Integration).
-2. Install **Ripple**, restart HA.
+**Home Assistant 2026.11 and later** (the Marketplace, which replaced HACS):
+
+1. Settings → **Marketplace** → **Add from link** (upper right) → enter `FluxOpenHome/ripple-ha-integration` → **Add**. Home Assistant asks you to connect a GitHub account the first time you add a link.
+2. Open **Ripple** in the Marketplace → **Install**.
 3. Settings → Devices & Services → **Add Integration** → **Ripple** → choose **Link code**.
-4. Get a code in the Ripple app (Settings → Home Assistant) or in the Ripple portal (Profile → Home Assistant) and type it into Home Assistant. A code lasts 10 minutes and works once.
+
+**Home Assistant 2026.10 and earlier** (HACS): HACS → Integrations → ⋮ → Custom repositories → add `https://github.com/FluxOpenHome/ripple-ha-integration` (type: Integration), install **Ripple**, restart Home Assistant, then step 3 above.
+
+**Updating:** a new version shows under Settings → **Updates**; restart Home Assistant after it installs. The Marketplace looks for new versions of a linked repository about every two days. To get one sooner, open **Ripple** in the Marketplace → ⋮ → **Install another version**, pick it, and restart.
+
+Then get a code in the Ripple app (Settings → Home Assistant) or in the Ripple portal (Profile → Home Assistant) and type it into Home Assistant. A code lasts 10 minutes and works once.
 
 ### Link code or password
 
