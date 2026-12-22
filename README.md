@@ -14,7 +14,7 @@ Connect your **Ripple** account and get **native, controllable Home Assistant en
 
 **Home Assistant 2026.10 and earlier** (HACS): HACS → Integrations → ⋮ → Custom repositories → add `https://github.com/FluxOpenHome/ripple-ha-integration` (type: Integration), install **Ripple**, restart Home Assistant, then step 3 above.
 
-**Updating:** a new version shows under Settings → **Updates**; restart Home Assistant after it installs. The Marketplace looks for new versions of a linked repository about every two days. To get one sooner, open **Ripple** in the Marketplace → ⋮ → **Install another version**, pick it, and restart.
+**Updating:** a new version shows under Settings → **Updates**; restart Home Assistant after it installs. The Marketplace looks for new versions of a linked repository about every two days. To get one sooner, open **Ripple** in the Marketplace → ⋮ → **Install another version**, pick it, and restart. After the restart, reload the Home Assistant page in your browser (or reopen the phone app) before adding or reconfiguring Ripple: a page left open from before the update still shows the old version's text, and the two connection choices appear as unlabeled arrows (the first is Link code, the second is Email and password).
 
 Then get a code in the Ripple app (Settings → Home Assistant) or in the Ripple portal (Profile → Home Assistant) and type it into Home Assistant. A code lasts 10 minutes and works once.
 
